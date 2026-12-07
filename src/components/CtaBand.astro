@@ -1,0 +1,26 @@
+---
+/** Závěrečná výzva k akci – každá stránka končí možností něco udělat. */
+import type { Locale } from '../config/site';
+import { pathFor } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const ui = t(lang);
+---
+
+<section class="border-t border-night-700 bg-night-900">
+  <div class="container-page py-16 md:py-24">
+    <div class="max-w-3xl">
+      <h2 class="text-3xl md:text-5xl">{ui.ctaBandTitle}</h2>
+      <p class="mt-5 max-w-2xl text-lg text-muted">{ui.ctaBandText}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={pathFor('sign', lang)} class="btn btn-primary">{ui.signCta}</a>
+        <a href={pathFor('get-involved', lang)} class="btn btn-ghost">{ui.ctaBandSecondary}</a>
+      </div>
+    </div>
+  </div>
+</section>

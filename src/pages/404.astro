@@ -1,0 +1,41 @@
+---
+/** Chybová stránka – dvojjazyčná, protože u neznámé adresy jazyk neznáme. */
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { locales, localeTags, site } from '../config/site';
+import { pathFor } from '../i18n/routes';
+import { t } from '../i18n/ui';
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 – {site.name.cs}</title>
+  </head>
+  <body class="flex min-h-screen items-center antialiased">
+    <main class="container-page py-20">
+      <a href={pathFor('home', 'cs')} class="flex items-center gap-2.5 text-ink no-underline">
+        <Logo />
+        <span class="font-display text-xl font-medium">{site.name.cs}</span>
+      </a>
+      <p class="big-number mt-12 text-8xl text-accent">404</p>
+      <div class="mt-10 grid gap-10 md:grid-cols-2">
+        {
+          locales.map((lang) => (
+            <section lang={localeTags[lang].html}>
+              <h1 class="text-3xl md:text-4xl">{t(lang).notFoundTitle}</h1>
+              <p class="mt-3 text-lg text-muted">{t(lang).notFoundText}</p>
+              <a href={pathFor('home', lang)} class="btn btn-ghost mt-6">
+                {t(lang).notFoundBack}
+              </a>
+            </section>
+          ))
+        }
+      </div>
+    </main>
+  </body>
+</html>

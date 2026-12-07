@@ -1,0 +1,92 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/home/Hero.astro';
+import Messages from '../../components/home/Messages.astro';
+import Demands from '../../components/home/Demands.astro';
+import Involve from '../../components/home/Involve.astro';
+import NewsList from '../../components/NewsList.astro';
+import SatelliteGrowthChart from '../../components/SatelliteGrowthChart.astro';
+import SatelliteOutlookChart from '../../components/SatelliteOutlookChart.astro';
+import { locales, site, type Locale } from '../../config/site';
+import { alternatesFor, pathFor } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import { getNews } from '../../lib/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const ui = t(lang);
+const home = await getEntry('home', lang);
+if (!home) throw new Error(`Chybí texty úvodní stránky: src/content/home/${lang}.yaml`);
+const { seo, hero, messages, demands, involve, news } = home.data;
+const latestNews = (await getNews(lang)).slice(0, 3);
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': abs('/#organization'),
+    name: site.name[lang],
+    alternateName: Object.values(site.name).filter((n) => n !== site.name[lang]),
+    description: site.description[lang],
+    url: abs(pathFor('home', lang)),
+    ...(site.email ? { email: site.email } : {}),
+    ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs('/#website'),
+    name: site.name[lang],
+    url: abs(pathFor('home', lang)),
+    inLanguage: lang,
+    publisher: { '@id': abs('/#organization') },
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={seo.title}
+  description={seo.description}
+  alternates={alternatesFor('home')}
+  ogImage={`/og/${lang}/home.png`}
+  jsonLd={jsonLd}
+  overlayHeader
+>
+  <Hero lang={lang} hero={hero} />
+  <Messages lang={lang} messages={messages} />
+
+  <section class="container-page pb-20 md:pb-28">
+    <SatelliteGrowthChart lang={lang} headingLevel={2} />
+    <div class="mt-20 md:mt-28">
+      <SatelliteOutlookChart lang={lang} headingLevel={2} />
+    </div>
+  </section>
+  <Demands demands={demands} />
+  <Involve lang={lang} involve={involve} />
+
+  {
+    latestNews.length > 0 && (
+      <section class="border-t border-night-700" aria-labelledby="aktuality">
+        <div class="container-page py-20 md:py-28">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="aktuality" class="text-3xl md:text-5xl">
+              {news.title}
+            </h2>
+            <a href={pathFor('news', lang)} class="font-semibold text-accent no-underline hover:text-accent-strong">
+              {ui.allNews} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="mt-10">
+            <NewsList lang={lang} items={latestNews} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>

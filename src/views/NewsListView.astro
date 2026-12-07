@@ -1,0 +1,37 @@
+---
+/** Výpis aktualit v jednom jazyce. */
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import NewsList from '../components/NewsList.astro';
+import type { Locale } from '../config/site';
+import { alternatesFor } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import type { NewsEntry } from '../lib/content';
+
+interface Props {
+  lang: Locale;
+  items: NewsEntry[];
+}
+
+const { lang, items } = Astro.props;
+const ui = t(lang);
+---
+
+<Base
+  lang={lang}
+  title={ui.newsTitle}
+  description={ui.newsDescription}
+  alternates={alternatesFor('news')}
+  ogImage={`/og/${lang}/news.png`}
+>
+  <div class="container-page py-14 md:py-20">
+    <header class="max-w-6xl">
+      <h1 class="text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)]">{ui.newsTitle}</h1>
+      <p class="mt-6 max-w-4xl text-xl text-muted md:text-2xl">{ui.newsDescription}</p>
+    </header>
+    <div class="mt-12">
+      <NewsList lang={lang} items={items} headingLevel={2} />
+    </div>
+  </div>
+  <CtaBand lang={lang} />
+</Base>

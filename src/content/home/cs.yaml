@@ -1,0 +1,88 @@
+# Texty úvodní stránky (česky).
+# Čísla v počítadle (17 300 → 1 000 000) se berou ze src/data/facts.ts.
+# Pravidla: nadpis = sdělení, jedno číslo na sdělení, vždy se zdrojem a datem.
+
+seo:
+  title: Milion satelitů nad hlavou? Chceme jasná pravidla
+  description: Americký úřad FCC povolil SpaceX až milion satelitů Starmind. Nejsme proti satelitům – chceme, aby noční obloha zůstala tmavá. Zjistěte, co můžete udělat.
+
+hero:
+  title: Milion nových satelitů změní noční oblohu nad každým z nás.
+  lead: Nejsme proti vesmíru ani satelitnímu internetu. Chceme jasná pravidla dřív, než bude pozdě.
+  cta: Co s tím můžeme udělat
+  scrollHint: Posouvejte stránku a sledujte, jak satelity přibývají
+  unit: satelitů
+  modelNote: Ilustrační model, ne simulace skutečných drah.
+  stages:
+    today: Dnes na oběžné dráze
+    growing: Plánované megakonstelace
+    cap: Strop doporučený astronomy ESO
+    beyond: Za hranicí, kterou obloha unese
+    starmind: Povolený rozsah konstelace Starmind
+
+messages:
+  title: Čtyři čísla, která stojí za to znát
+  items:
+    - number: 70×
+      claim: Jediná konstelace má mít sedmdesátkrát víc satelitů, než kolik jich létalo na začátku roku 2026.
+      detail: SpaceX požádala o povolení pro až 1 000 000 satelitů Starmind, datových center pro umělou inteligenci na oběžné dráze. Americký úřad FCC jí vyhověl 25. listopadu 2026. Na začátku roku 2026 obíhalo kolem Země 14 047 funkčních satelitů, na konci listopadu už přes 17 000.
+      sourceTitle: DarkSky International, otevřený dopis SpaceX
+      sourceUrl: https://darksky.org/news/open-letter-to-spacex/
+      sourceDate: 25. 11. 2026
+    - number: 100 000
+      claim: Tolik slabých satelitů podle astronomů obloha ještě unese. Navrženo je jich 1,7 milionu.
+      detail: Studie Evropské jižní observatoře doporučuje strop 100 000 satelitů, a to jen takových, které jsou slabší než 7 mag, tedy pouhým okem neviditelné ani z tmavého místa. Jasnější satelity by znamenaly strop mnohem nižší.
+      sourceTitle: ESO, tisková zpráva eso2607
+      sourceUrl: https://www.eso.org/public/news/eso2607/
+      sourceDate: 1. 7. 2026
+    - number: 30 kg
+      claim: Tolik oxidu hlinitého zanechá v atmosféře jeden zaniklý satelit.
+      detail: Satelit o hmotnosti 250 kg při zániku v atmosféře uvolní zhruba 30 kg nanočástic oxidu hlinitého, které mohou přispívat k úbytku ozonu. Megakonstelace přitom počítají s průběžnou výměnou satelitů, tedy se stálým proudem zániků. Studie počítala množství částic, ne samotný úbytek ozonu.
+      sourceTitle: Ferreira et al., Geophysical Research Letters
+      sourceUrl: https://doi.org/10.1029/2024GL109280
+      sourceDate: červen 2024
+    - number: '2040'
+      claim: Do té doby má být podle licence na oběžné dráze celá konstelace.
+      detail: Povolení FCC stanoví milníky. První satelit do listopadu 2033, desetina konstelace do roku 2035, polovina do roku 2038 a celá do roku 2040. Pravidla, která nevzniknou teď, se budou na hotovou konstelaci prosazovat mnohem hůř.
+      sourceTitle: Via Satellite
+      sourceUrl: https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/
+      sourceDate: 25. 11. 2026
+
+demands:
+  title: Co chceme
+  lead: Pět pravidel, která satelity nezakazují. Jen jim dávají mantinely.
+  items:
+    - title: Limit jasnosti
+      icon: brightness
+      text: Satelity mají být pouhým okem neviditelné, tedy slabší než 7 mag, po celou dobu provozu.
+    - title: Strop celkového počtu
+      icon: cap
+      text: Dopady konstelací se mají hodnotit dohromady a celkový počet satelitů má mít horní mez.
+    - title: Posouzení dopadů na atmosféru
+      icon: atmosphere
+      text: Před vypuštěním má být jasné, co s atmosférou udělají starty a zániky satelitů v takovém množství.
+    - title: Veřejná data o polohách
+      icon: data
+      text: Provozovatelé mají zveřejňovat přesné dráhy, aby se s nimi dalo při pozorování počítat.
+    - title: Pravidla ukončení provozu
+      icon: deorbit
+      text: Každý satelit má mít předem daný a vymahatelný plán, jak a kdy z oběžné dráhy zmizí.
+
+involve:
+  title: Zapojte se
+  lead: Tři způsoby, jak pomoct. Ten první zabere minutu.
+  sign:
+    title: Podepište
+    text: Připojte se k otevřenému dopisu DarkSky International adresovanému SpaceX.
+    action: Jak podepsat
+  count:
+    title: Počítejte satelity
+    text: Chystáme akci občanské vědy. Stačí oči, tmavé místo a čtvrt hodiny času.
+    badge: Připravujeme na léto 2027
+  help:
+    title: Pomozte
+    text: Hledáme dobrovolníky, hvězdárny, školy i fotografy noční oblohy.
+    action: S čím můžete pomoct
+
+news:
+  title: Aktuality

@@ -1,0 +1,171 @@
+---
+/**
+ * Sada ilustrací v jednom stylu: tenká linka v barvě textu, hvězdy jako tečky
+ * a křížky, a jedna zvýrazněná linka – stopa satelitu – v barvě výzvy k akci.
+ *
+ * Pravidla stylu (držte je i u nových ilustrací):
+ *   – plátno 64 × 64, bez výplní, tloušťka linky 1,6, zaoblené konce
+ *   – nejvýše jeden zvýrazněný prvek (třída .hi)
+ *   – hvězda = křížek 2 linek, satelit = tečka nebo krátká čárka
+ *
+ * Barva zvýraznění jde změnit proměnnou --ill-accent (např. na světlém podkladu).
+ */
+export const illustrationNames = [
+  'brightness',
+  'cap',
+  'atmosphere',
+  'data',
+  'deorbit',
+  'sign',
+  'count',
+  'help',
+] as const;
+export type IllustrationName = (typeof illustrationNames)[number];
+
+interface Props {
+  name: IllustrationName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 64, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['illustration', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    name === 'brightness' && (
+      <>
+        {/* Oko a satelit, který už není vidět */}
+        <path d="M7 38c7-10 16-15 25-15s18 5 25 15c-7 10-16 15-25 15S14 48 7 38Z" />
+        <circle cx="32" cy="38" r="7" />
+        <circle cx="32" cy="38" r="1.2" fill="currentColor" />
+        <path d="M13 9v8M9 13h8" />
+        <path class="hi" d="M30 15 53 7" stroke-dasharray="1.5 5" />
+      </>
+    )
+  }
+  {
+    name === 'cap' && (
+      <>
+        {/* Obloha jako kopule a strop nad ní */}
+        <path d="M4 52h56" />
+        <path d="M9 52a23 23 0 0 1 46 0" />
+        <g fill="currentColor" stroke="none">
+          <circle cx="22" cy="44" r="1.4" />
+          <circle cx="30" cy="38" r="1.4" />
+          <circle cx="39" cy="42" r="1.4" />
+          <circle cx="34" cy="47" r="1.4" />
+          <circle cx="45" cy="47" r="1.4" />
+          <circle cx="26" cy="48" r="1.4" />
+        </g>
+        <path class="hi" d="M14 17h36M14 12v10M50 12v10" />
+      </>
+    )
+  }
+  {
+    name === 'atmosphere' && (
+      <>
+        {/* Okraj Země, vrstva atmosféry a zanikající satelit */}
+        <path d="M4 58c8-8 18-12 28-12s20 4 28 12" />
+        <path d="M4 47c8-7 18-11 28-11s20 4 28 11" stroke-dasharray="2 4" />
+        <path class="hi" d="M52 7 33 30" />
+        <g fill="currentColor" stroke="none">
+          <circle cx="30" cy="34" r="1.2" />
+          <circle cx="26" cy="38" r="1" />
+          <circle cx="33" cy="39" r="1" />
+          <circle cx="29" cy="42" r="0.8" />
+        </g>
+        <path d="M14 10v8M10 14h8" />
+        <circle cx="27" cy="18" r="0.9" fill="currentColor" stroke="none" />
+      </>
+    )
+  }
+  {
+    name === 'data' && (
+      <>
+        {/* Dráha kolem Země a štítek s údaji o poloze */}
+        <circle cx="28" cy="38" r="8" />
+        <ellipse cx="28" cy="38" rx="23" ry="10" transform="rotate(-20 28 38)" />
+        <circle class="hi" cx="38.7" cy="26" r="2.4" fill="var(--ill-accent, var(--color-accent))" />
+        <path d="m40.5 24 3-3" />
+        <rect x="42" y="7" width="18" height="14" rx="2.5" />
+        <path d="M46 12h10M46 16h6" />
+      </>
+    )
+  }
+  {
+    name === 'deorbit' && (
+      <>
+        {/* Řízený sestup z oběžné dráhy */}
+        <circle cx="24" cy="42" r="13" />
+        <path d="M24 17a25 25 0 0 1 25 25" stroke-dasharray="2 4" />
+        <circle cx="24" cy="17" r="1.6" fill="currentColor" stroke="none" />
+        <path class="hi" d="M49 21c0 9-5 14-13 16M36 37l5.5-.5M36 37l3-4.5" />
+        <path d="M54 48v8M50 52h8" />
+      </>
+    )
+  }
+  {
+    name === 'sign' && (
+      <>
+        {/* Dopis s podpisem */}
+        <rect x="13" y="7" width="32" height="46" rx="3" />
+        <path d="M20 17h18M20 24h18M20 31h11" />
+        <path class="hi" d="M19 45c3-7 5 3 8-2s4 4 7-1l6-2" />
+        <path d="M54 9v8M50 13h8" />
+      </>
+    )
+  }
+  {
+    name === 'count' && (
+      <>
+        {/* Výřez oblohy se stopou satelitu a čárky sčítání */}
+        <circle cx="27" cy="28" r="20" />
+        <path d="M18 17v6M15 20h6" />
+        <g fill="currentColor" stroke="none">
+          <circle cx="34" cy="16" r="1.1" />
+          <circle cx="22" cy="37" r="1.1" />
+          <circle cx="38" cy="36" r="1.1" />
+        </g>
+        <path class="hi" d="M12 39 42 17" />
+        <path d="M43 49v9M47 49v9M51 49v9M55 49v9M41 56l16-5" />
+      </>
+    )
+  }
+  {
+    name === 'help' && (
+      <>
+        {/* Dalekohled namířený na hvězdu */}
+        <path d="m15 35 28-14 3 6-28 14Z" />
+        <path d="m15 35-4 2 2 4 4-2" />
+        <path d="M30 35 23 56M32 34l9 22M31 35v15" />
+        <path class="hi" d="M54 6v10M49 11h10" />
+        <circle cx="12" cy="14" r="0.9" fill="currentColor" stroke="none" />
+        <circle cx="26" cy="10" r="0.9" fill="currentColor" stroke="none" />
+      </>
+    )
+  }
+</svg>
+
+<style is:global>
+  .illustration {
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .illustration .hi {
+    stroke: var(--ill-accent, var(--color-accent));
+    stroke-width: 2.2;
+  }
+</style>

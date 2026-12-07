@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { localeTags, type Locale } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  alternates: Partial<Record<Locale, string>>;
+  ogImage: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  modified?: Date;
+  jsonLd?: Record<string, unknown>[];
+  /** Průhledná hlavička přes hero sekci (úvodní stránka). */
+  overlayHeader?: boolean;
+}
+
+const { lang, alternates, overlayHeader = false, ...seo } = Astro.props;
+const ui = t(lang);
+---
+
+<!doctype html>
+<html lang={localeTags[lang].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#03050b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo lang={lang} alternates={alternates} {...seo} />
+  </head>
+  <body class="min-h-screen antialiased">
+    <a
+      href="#obsah"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-accent-ink"
+    >
+      {ui.skipToContent}
+    </a>
+    <Header lang={lang} alternates={alternates} overlay={overlayHeader} />
+    <main id="obsah">
+      <slot />
+    </main>
+    <Footer lang={lang} alternates={alternates} />
+  </body>
+</html>

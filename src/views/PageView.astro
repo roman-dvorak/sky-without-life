@@ -1,0 +1,81 @@
+---
+/** Stálá stránka psaná v Markdownu (src/content/pages/<jazyk>/<klíč>.md). */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ShareBlock from '../components/ShareBlock.astro';
+import Sources from '../components/Sources.astro';
+import { site, type Locale } from '../config/site';
+import { formatDate, isoDate } from '../i18n/format';
+import { pathFor } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import type { PageEntry } from '../lib/content';
+
+interface Props {
+  page: PageEntry;
+  alternates: Partial<Record<Locale, string>>;
+}
+
+const { page, alternates } = Astro.props;
+const { entry, lang, key } = page;
+const ui = t(lang);
+const { Content } = await render(entry);
+const { title, description, updated, cta, sources } = entry.data;
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: abs(pathFor(key, lang)),
+    inLanguage: lang,
+    dateModified: isoDate(updated),
+    isPartOf: { '@id': abs('/#website') },
+    // Stránka o podpisu: jasně popsaná akce, kterou mohou citovat i AI vyhledávače.
+    ...(key === 'sign'
+      ? {
+          potentialAction: {
+            '@type': 'Action',
+            name: ui.signCtaLong,
+            target: site.darkSkyLetter.signUrl,
+            agent: { '@type': 'Organization', name: 'DarkSky International', url: 'https://darksky.org/' },
+          },
+        }
+      : {}),
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={alternates}
+  ogImage={`/og/${lang}/${key}.png`}
+  modified={updated}
+  jsonLd={jsonLd}
+>
+  <article class="container-page py-14 md:py-20">
+    <header class="max-w-6xl">
+      <h1 class="text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)]">{title}</h1>
+      <p class="mt-6 max-w-4xl text-xl text-muted md:text-2xl">{description}</p>
+      <p class="mt-6 text-sm text-faint">
+        {ui.updated}{' '}
+        <time datetime={isoDate(updated)}>{formatDate(updated, lang)}</time>
+      </p>
+    </header>
+
+    <div class="prose mt-12">
+      <Content />
+    </div>
+
+    {key === 'sign' && <ShareBlock lang={lang} title={ui.shareTitle} />}
+    {key === 'get-involved' && <ShareBlock lang={lang} />}
+
+    <Sources lang={lang} sources={sources} />
+  </article>
+
+  {cta && <CtaBand lang={lang} />}
+</Base>

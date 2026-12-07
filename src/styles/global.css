@@ -1,0 +1,335 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces/opsz.css';
+
+/*
+ * Vizuální styl: tmavý režim jako výchozí (noční obloha), jedna výrazná barva
+ * pro výzvy k akci. Barvy a písma se mění jen tady.
+ */
+@theme {
+  --color-night-950: #03050b;
+  --color-night-900: #070b16;
+  --color-night-800: #0d1322;
+  --color-night-700: #172036;
+  --color-night-600: #26314d;
+  --color-ink: #eceff7;
+  --color-muted: #a3acc2;
+  --color-faint: #6f7994;
+  --color-accent: #ffc24b;
+  --color-accent-strong: #ffd27a;
+  --color-accent-ink: #1b1300;
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-night-950);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-night-950);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 650;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-strong);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-night-600);
+    color: var(--color-ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .big-number {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  /* Rozbalovací detail – čisté <details>, funguje bez JavaScriptu. */
+  details > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .disclosure-icon {
+    transition: transform 0.2s;
+  }
+
+  details[open] .disclosure-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Text stránek psaných v Markdownu. */
+  /*
+   * Text stránek: grafy, časová osa a další bloky využijí celou šířku stránky,
+   * odstavce drží šířku, při které se ještě dobře čtou.
+   */
+  .prose {
+    --prose-text: 62rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+
+  .prose > :is(p, ul, ol, blockquote, h2, h3, details) {
+    max-width: var(--prose-text);
+  }
+
+  @media (min-width: 1280px) {
+    .prose {
+      font-size: 1.25rem;
+    }
+  }
+
+  .prose > * + * {
+    margin-top: 1.25em;
+  }
+
+  .prose h2 {
+    margin-top: 2.25em;
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    scroll-margin-top: 6rem;
+  }
+
+  .prose h3 {
+    margin-top: 1.75em;
+    font-size: 1.5rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .prose a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose a:hover {
+    color: var(--color-accent-strong);
+  }
+
+  /* Tlačítko vložené do textu si drží vlastní barvy. */
+  .prose a.btn {
+    text-decoration: none;
+  }
+
+  .prose a.btn-primary,
+  .prose a.btn-primary:hover {
+    color: var(--color-accent-ink);
+  }
+
+  .prose strong {
+    font-weight: 650;
+    color: #fff;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.4em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.5em;
+  }
+
+  .prose li::marker {
+    color: var(--color-accent);
+  }
+
+  .prose blockquote {
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-muted);
+    font-style: italic;
+  }
+
+  .prose details {
+    border: 1px solid var(--color-night-700);
+    border-radius: 0.75rem;
+    background: var(--color-night-900);
+  }
+
+  .prose details + details {
+    margin-top: 0.75rem;
+  }
+
+  .prose details > summary {
+    position: relative;
+    padding: 1rem 3rem 1rem 1.25rem;
+    font-weight: 650;
+  }
+
+  .prose details > summary::after {
+    content: '+';
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-accent);
+    transition: rotate 0.2s;
+  }
+
+  .prose details[open] > summary::after {
+    rotate: 45deg;
+  }
+
+  .prose details > :not(summary) {
+    margin: 0 1.25rem 1rem;
+    color: var(--color-muted);
+    font-size: 1rem;
+  }
+
+  /* Časová osa: seznam s třídou .timeline (viz stránka Co se děje). */
+  .prose .timeline {
+    list-style: none;
+    padding-left: 0;
+    border-left: 1px solid var(--color-night-600);
+  }
+
+  .prose .timeline li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .prose .timeline li + li {
+    margin-top: 1.25em;
+  }
+
+  .prose .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -0.3125rem;
+    top: 0.65em;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .prose .timeline time,
+  .prose .timeline .when {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* Velké číslo v textu stránky. */
+  .prose .stat {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2rem + 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: lining-nums;
+    color: #fff;
+  }
+}

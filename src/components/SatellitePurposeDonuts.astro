@@ -1,0 +1,491 @@
+---
+/**
+ * Složené koláčové grafy vedle sebe: komu a k čemu slouží funkční družice
+ * ve vybraných letech. Vnitřní kruh = skupina (komerční, vojenské, civilní
+ * státní, univerzitní), vnější mezikruží = účel nebo konkrétní síť.
+ *
+ * Přesné počty nese tabulka pod grafy; ta funguje i bez JavaScriptu.
+ * Skript jen přidává popisek výseče pod ukazatelem.
+ */
+import type { Locale } from '../config/site';
+import data from '../data/satellite-purposes.json';
+import {
+  purposeCounts,
+  purposeGroups,
+  purposeSource,
+  purposeTotals,
+  purposeYears,
+  segmentColor,
+} from '../data/satellite-purposes';
+import { satellitesByYear } from '../data/satellites-by-year';
+import { formatDate, formatNumber } from '../i18n/format';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  headingLevel?: 2 | 3;
+}
+
+const { lang, headingLevel = 3 } = Astro.props;
+const ui = t(lang).purposes;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const percent = (value: number, total: number) =>
+  new Intl.NumberFormat(lang === 'cs' ? 'cs-CZ' : 'en-GB', { maximumFractionDigits: value / total < 0.1 ? 1 : 0 }).format(
+    (value / total) * 100,
+  );
+
+// Podskupiny s barvou a popiskem, v pevném pořadí.
+const groups = purposeGroups.map((group) => {
+  const labels = ui.segments[group.id] as Record<string, string>;
+  const segments = group.segments.map((id, index) => ({
+    id,
+    label: labels[id],
+    color: segmentColor(group.color, index, group.segments.length),
+    counts: purposeCounts(group.id, id),
+  }));
+  return {
+    id: group.id,
+    label: ui.groups[group.id],
+    color: group.color,
+    segments,
+    counts: purposeYears.map((_, y) => segments.reduce((sum, s) => sum + s.counts[y], 0)),
+  };
+});
+
+// Geometrie: úhel 0 nahoře, po směru hodinových ručiček.
+const point = (radius: number, angle: number) =>
+  `${(radius * Math.sin(angle)).toFixed(2)} ${(-radius * Math.cos(angle)).toFixed(2)}`;
+function ringSegment(inner: number, outer: number, from: number, to: number) {
+  const large = to - from > Math.PI ? 1 : 0;
+  return `M${point(outer, from)}A${outer} ${outer} 0 ${large} 1 ${point(outer, to)}L${point(inner, to)}A${inner} ${inner} 0 ${large} 0 ${point(inner, from)}Z`;
+}
+
+const FULL = Math.PI * 2 - 0.0001;
+const maxTotal = Math.max(...purposeTotals);
+const donuts = purposeYears.map((year, y) => {
+  const total = purposeTotals[y];
+  let angle = 0;
+  const inner: { d: string; color: string; label: string; value: number }[] = [];
+  const outer: typeof inner = [];
+  for (const group of groups) {
+    const groupStart = angle;
+    for (const segment of group.segments) {
+      const value = segment.counts[y];
+      if (value === 0) continue;
+      const sweep = (value / total) * FULL;
+      outer.push({
+        d: ringSegment(66, 98, angle, angle + sweep),
+        color: segment.color,
+        label: group.segments.length > 1 ? `${group.label}: ${segment.label}` : segment.label,
+        value,
+      });
+      angle += sweep;
+    }
+    if (angle > groupStart) {
+      inner.push({ d: ringSegment(34, 62, groupStart, angle), color: group.color, label: group.label, value: group.counts[y] });
+    }
+  }
+  // Plocha koláče odpovídá počtu družic: poloměr roste s odmocninou.
+  return { year, total, inner, outer, scale: Math.sqrt(total / maxTotal) };
+});
+
+// Titulek: podíl největší sítě v posledním roce.
+const last = purposeYears.length - 1;
+const starlink = purposeCounts('commercial', 'starlink')[last];
+const title = ui.title
+  .replace('{year}', String(purposeYears[last]))
+  .replace('{share}', String(Math.round((starlink / purposeTotals[last]) * 100)));
+
+// O kolik se vlastní součty liší od oficiální řady (pro poznámku k metodě).
+const official = new Map(satellitesByYear);
+const gaps = purposeYears
+  .map((year, y) => (official.has(year) ? (1 - purposeTotals[y] / official.get(year)!) * 100 : null))
+  .filter((gap): gap is number => gap !== null);
+const method = ui.method
+  .replace('{min}', String(Math.round(Math.min(...gaps))))
+  .replace('{max}', String(Math.round(Math.max(...gaps))));
+
+// „2026 Dec  6 1020:54“ → 2026-12-06
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const stamp = data.catalogUpdated.match(/^(\d{4}) (\w{3})\s+(\d+)/);
+const catalogDate = stamp
+  ? `${stamp[1]}-${String(MONTHS.indexOf(stamp[2]) + 1).padStart(2, '0')}-${stamp[3].padStart(2, '0')}`
+  : data.generated;
+
+const tip = (label: string, value: number, total: number) =>
+  `${label}: ${formatNumber(value, lang)} (${percent(value, total)} %)`;
+const cell = (value: number) => (value === 0 ? '–' : formatNumber(value, lang));
+---
+
+<figure class="purpose-chart">
+  <figcaption>
+    <Heading class="purpose-chart__title">{title}</Heading>
+    <p class="purpose-chart__subtitle">{ui.subtitle}</p>
+  </figcaption>
+
+  <ul class="purpose-chart__legend">
+    {
+      groups.map((group) => (
+        <li>
+          <i style={`background:${group.color}`} />
+          {group.label}
+        </li>
+      ))
+    }
+  </ul>
+
+  <fieldset class="purpose-chart__mode">
+    <legend>{ui.sizeLegend}</legend>
+    <label><input type="radio" name="purpose-size" value="scaled" checked /> {ui.sizeScaled}</label>
+    <label><input type="radio" name="purpose-size" value="equal" /> {ui.sizeEqual}</label>
+  </fieldset>
+
+  <div class="purpose-chart__row" data-purpose-chart>
+    {
+      donuts.map((donut) => (
+        <div class="purpose-chart__donut" style={`--scale:${donut.scale.toFixed(4)}`}>
+          <svg viewBox="-100 -100 200 200" role="img" aria-label={`${donut.year}: ${formatNumber(donut.total, lang)} ${ui.unit}`}>
+            {donut.inner.map((s) => (
+              <path d={s.d} fill={s.color} data-tip={tip(s.label, s.value, donut.total)} />
+            ))}
+            {donut.outer.map((s) => (
+              <path d={s.d} fill={s.color} data-tip={tip(s.label, s.value, donut.total)} />
+            ))}
+          </svg>
+          <p class="purpose-chart__year">{donut.year}</p>
+          <p class="purpose-chart__total">
+            <b>{formatNumber(donut.total, lang)}</b> {ui.unit}
+          </p>
+        </div>
+      ))
+    }
+    <output class="purpose-chart__tip" hidden></output>
+  </div>
+
+  <div class="purpose-chart__table">
+    <table>
+      <caption>{ui.tableCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{ui.tableGroup}</th>
+          {purposeYears.map((year) => <th scope="col">{year}</th>)}
+        </tr>
+      </thead>
+      {
+        groups.map((group) => (
+          <tbody>
+            <tr class="purpose-chart__group">
+              <th scope="row">
+                <i style={`background:${group.color}`} />
+                {group.label}
+              </th>
+              {group.counts.map((value) => <td>{cell(value)}</td>)}
+            </tr>
+            {group.segments.length > 1 &&
+              group.segments.map((segment) => (
+                <tr>
+                  <th scope="row">
+                    <i style={`background:${segment.color}`} />
+                    {segment.label}
+                  </th>
+                  {segment.counts.map((value) => <td>{cell(value)}</td>)}
+                </tr>
+              ))}
+          </tbody>
+        ))
+      }
+      <tfoot>
+        <tr>
+          <th scope="row">{ui.total}</th>
+          {purposeTotals.map((value) => <td>{formatNumber(value, lang)}</td>)}
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <p class="purpose-chart__source">
+    {method}{' '}
+    {t(lang).source}:{' '}
+    <a href={purposeSource.url} rel="noopener">{purposeSource.title}</a>, {purposeSource.publisher}, {ui.catalogAsOf}{' '}
+    {formatDate(catalogDate, lang)}.
+  </p>
+</figure>
+
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>('[data-purpose-chart]')) {
+    const tip = chart.querySelector<HTMLElement>('.purpose-chart__tip');
+    if (!tip) continue;
+
+    chart.addEventListener('pointermove', (event) => {
+      const target = event.target as Element | null;
+      const text = target instanceof SVGPathElement ? target.dataset.tip : undefined;
+      if (!text) {
+        tip.hidden = true;
+        return;
+      }
+      const box = chart.getBoundingClientRect();
+      tip.textContent = text;
+      tip.hidden = false;
+      const x = Math.min(event.clientX - box.left + 14, box.width - tip.offsetWidth - 4);
+      tip.style.translate = `${Math.max(0, x)}px ${event.clientY - box.top + 18}px`;
+    });
+    chart.addEventListener('pointerleave', () => (tip.hidden = true));
+  }
+</script>
+
+<style is:global>
+  .purpose-chart {
+    --chart-surface: var(--color-night-950);
+  }
+
+  .purpose-chart .purpose-chart__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  }
+
+  .purpose-chart__subtitle {
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+
+  .purpose-chart .purpose-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-top: 1.25rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+  }
+
+  .purpose-chart .purpose-chart__legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+  }
+
+  .purpose-chart i {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+  }
+
+  /* Přepínač velikosti: podle počtu družic (výchozí), nebo všechny stejně velké. */
+  .purpose-chart__mode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .purpose-chart__mode legend {
+    float: left;
+    margin-right: 1.25rem;
+    padding: 0;
+    color: var(--color-faint);
+  }
+
+  .purpose-chart__mode label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+
+  .purpose-chart__mode input {
+    accent-color: var(--color-accent);
+  }
+
+  /*
+   * Výchozí zobrazení: plocha každého koláče odpovídá počtu družic, koláče
+   * stojí na společné základně. --unit je průměr největšího z nich.
+   */
+  .purpose-chart__row {
+    --unit: min(34rem, 36vw);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .purpose-chart__row {
+      justify-content: flex-start;
+      gap: 3.5rem;
+    }
+  }
+
+  .purpose-chart__donut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .purpose-chart__donut svg {
+    display: block;
+    width: calc(var(--scale) * var(--unit));
+    overflow: visible;
+  }
+
+  .purpose-chart:has(input[value='equal']:checked) .purpose-chart__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    justify-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .purpose-chart:has(input[value='equal']:checked) .purpose-chart__row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .purpose-chart:has(input[value='equal']:checked) .purpose-chart__donut svg {
+    width: 100%;
+    max-width: 19rem;
+  }
+
+  .purpose-chart__donut p {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .purpose-chart__year {
+    margin-top: 0.75rem !important;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+    line-height: 1;
+    color: #fff;
+  }
+
+  .purpose-chart__total {
+    margin-top: 0.3rem !important;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .purpose-chart__total b {
+    font-weight: 650;
+    color: var(--color-ink);
+  }
+
+  /* Mezera v barvě podkladu odděluje sousední výseče. */
+  .purpose-chart__donut path {
+    stroke: var(--chart-surface);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    transition: opacity 0.12s;
+  }
+
+  .purpose-chart__donut svg:hover path:not(:hover) {
+    opacity: 0.45;
+  }
+
+  .purpose-chart__tip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--color-night-600);
+    border-radius: 0.5rem;
+    background: var(--color-night-800);
+    font-size: 0.8125rem;
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .purpose-chart__table {
+    max-width: 62rem;
+    margin-top: 2.5rem;
+    overflow-x: auto;
+  }
+
+  .purpose-chart__table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .purpose-chart__table caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .purpose-chart__table th,
+  .purpose-chart__table td {
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    text-align: right;
+    font-weight: 400;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .purpose-chart__table th:first-child {
+    padding-left: 1.2rem;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .purpose-chart__table th i {
+    margin-right: 0.5rem;
+  }
+
+  .purpose-chart__table thead th {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-night-600);
+    font-size: 0.75rem;
+    color: var(--color-faint);
+  }
+
+  .purpose-chart__table thead th:first-child,
+  .purpose-chart__table tfoot th,
+  .purpose-chart__table .purpose-chart__group th {
+    padding-left: 0;
+  }
+
+  .purpose-chart__table .purpose-chart__group > * {
+    padding-top: 0.9rem;
+    font-weight: 650;
+    color: #fff;
+  }
+
+  .purpose-chart__table tfoot > tr > * {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-night-600);
+    font-weight: 650;
+    color: #fff;
+  }
+
+  .purpose-chart__source {
+    max-width: 62rem;
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-faint);
+  }
+
+  .purpose-chart__source a {
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+/** Pět požadavků, každý jednou větou a s ilustrací. */
+import Illustration, { type IllustrationName } from '../Illustration.astro';
+
+interface Props {
+  demands: {
+    title: string;
+    lead: string;
+    items: { title: string; text: string; icon?: IllustrationName }[];
+  };
+}
+
+const { demands } = Astro.props;
+---
+
+<section class="border-y border-night-700 bg-night-900" aria-labelledby="pozadavky">
+  <div class="container-page grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <div>
+      <h2 id="pozadavky" class="text-3xl md:text-5xl">{demands.title}</h2>
+      <p class="mt-5 max-w-sm text-lg text-muted">{demands.lead}</p>
+    </div>
+    <ol class="flex flex-col">
+      {
+        demands.items.map((item, i) => (
+          <li class="flex gap-5 border-t border-night-700 py-6 first:border-t-0 first:pt-0 last:pb-0">
+            {item.icon ? (
+              <Illustration name={item.icon} size={60} class="text-ink/90" />
+            ) : (
+              <span class="big-number w-[60px] shrink-0 text-4xl text-accent" aria-hidden="true">
+                {i + 1}
+              </span>
+            )}
+            <div>
+              <h3 class="text-xl md:text-2xl">{item.title}</h3>
+              <p class="mt-2 text-muted">{item.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

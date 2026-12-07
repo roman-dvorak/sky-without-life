@@ -1,0 +1,79 @@
+---
+/** Detail aktuality (src/content/news/<jazyk>/<datum>-<slug>.md). */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Sources from '../components/Sources.astro';
+import { site, type Locale } from '../config/site';
+import { formatDate, isoDate } from '../i18n/format';
+import { pathFor } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import type { NewsEntry } from '../lib/content';
+
+interface Props {
+  item: NewsEntry;
+  alternates: Partial<Record<Locale, string>>;
+}
+
+const { item, alternates } = Astro.props;
+const { entry, lang, path } = item;
+const ui = t(lang);
+const { Content } = await render(entry);
+const { title, description, date, sources } = entry.data;
+
+const abs = (p: string) => new URL(p, Astro.site).href;
+const ogImage = `/og/${lang}/news.png`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: title,
+    description,
+    datePublished: isoDate(date),
+    dateModified: isoDate(date),
+    inLanguage: lang,
+    mainEntityOfPage: abs(path),
+    image: [abs(ogImage)],
+    author: { '@type': 'Organization', '@id': abs('/#organization'), name: site.name[lang] },
+    publisher: { '@type': 'Organization', '@id': abs('/#organization'), name: site.name[lang] },
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={alternates}
+  ogImage={ogImage}
+  type="article"
+  published={date}
+  modified={date}
+  jsonLd={jsonLd}
+>
+  <article class="container-page py-14 md:py-20">
+    <header class="max-w-6xl">
+      <p class="text-sm">
+        <a href={pathFor('news', lang)} class="text-muted no-underline hover:text-ink">
+          <span aria-hidden="true">←</span>
+          {ui.backToNews}
+        </a>
+      </p>
+      <p class="mt-8">
+        <time datetime={isoDate(date)} class="text-sm font-semibold uppercase tracking-wider text-accent">
+          {formatDate(date, lang)}
+        </time>
+      </p>
+      <h1 class="mt-3 text-[clamp(2rem,1.3rem+3vw,3.75rem)]">{title}</h1>
+      <p class="mt-6 max-w-4xl text-xl text-muted">{description}</p>
+    </header>
+
+    <div class="prose mt-10">
+      <Content />
+    </div>
+
+    <Sources lang={lang} sources={sources} />
+  </article>
+
+  <CtaBand lang={lang} />
+</Base>

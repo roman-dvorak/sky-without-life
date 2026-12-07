@@ -1,0 +1,212 @@
+---
+import SkyHero from '../islands/SkyHero.tsx';
+import type { Locale } from '../../config/site';
+import { facts } from '../../data/facts';
+
+interface Props {
+  lang: Locale;
+  hero: {
+    title: string;
+    lead: string;
+    cta: string;
+    scrollHint: string;
+    unit: string;
+    modelNote: string;
+    stages: { today: string; growing: string; cap: string; beyond: string; starmind: string };
+  };
+}
+
+const { lang, hero } = Astro.props;
+const numberLocale = lang === 'cs' ? 'cs-CZ' : 'en-GB';
+---
+
+<section class="sky-track" data-sky-track>
+  <div class="sky-sticky">
+    <div class="sky-fallback" aria-hidden="true"></div>
+    <div class="sky-shade" aria-hidden="true"></div>
+
+    <div class="sky-content container-page">
+      <SkyHero
+        client:visible
+        locale={numberLocale}
+        from={facts.satellitesToday.value}
+        to={facts.starmindMax.value}
+        cap={facts.esoCap.value}
+        labels={{ unit: hero.unit, ...hero.stages }}
+      />
+
+      <div class="sky-text">
+        <h1 class="text-[clamp(2rem,1.2rem+3.6vw,4.25rem)]">{hero.title}</h1>
+        <p class="mt-4 max-w-2xl text-lg text-ink/85 md:text-xl">{hero.lead}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href="#zapojte-se" class="btn btn-primary">{hero.cta}</a>
+          <span class="sky-hint text-sm text-muted">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" class="inline-block">
+              <path d="M7 1v12M2.5 8.5 7 13l4.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            {hero.scrollHint}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <p class="sky-note">{hero.modelNote}</p>
+  </div>
+</section>
+
+<noscript>
+  <style>
+    .sky-track {
+      height: 100svh !important;
+    }
+    .sky-hint {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<style is:global>
+  /* Výška dráhy určuje, jak dlouho se při scrollu „přičítají“ satelity. */
+  .sky-track {
+    position: relative;
+    height: 240svh;
+    background: var(--color-night-950);
+  }
+
+  @media (min-width: 768px) {
+    .sky-track {
+      height: 320svh;
+    }
+  }
+
+  .sky-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  /* Statické pozadí pro prohlížeče bez JavaScriptu a než se načte canvas. */
+  .sky-fallback {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 31% 62%, rgb(255 255 255 / 0.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 47% 27%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 63% 71%, rgb(255 255 255 / 0.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 14%, rgb(255 255 255 / 0.9) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 46%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 84%, rgb(255 255 255 / 0.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 91%, rgb(255 255 255 / 0.8) 50%, transparent 51%),
+      linear-gradient(to bottom, #02040a, #060b18 65%, #0c1630);
+    background-size:
+      420px 380px,
+      360px 440px,
+      520px 460px,
+      400px 400px,
+      480px 360px,
+      560px 500px,
+      340px 420px,
+      440px 480px,
+      100% 100%;
+  }
+
+  /* Ztmavení dole, aby byl text čitelný i přes hustou oblohu. */
+  .sky-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgb(3 5 11 / 0.92), rgb(3 5 11 / 0.55) 38%, transparent 68%),
+      linear-gradient(to bottom, rgb(3 5 11 / 0.6), transparent 16%);
+  }
+
+  /* Bez position: canvas i počítadlo se vztahují k celé sticky ploše. */
+  .sky-content {
+    padding-bottom: clamp(3.5rem, 9vh, 6rem);
+  }
+
+  /*
+   * .sky-hero musí zůstat skutečný blok: Astro spouští client:visible podle
+   * toho, zda je vidět první potomek ostrůvku, a display: contents by ho skryl.
+   * Canvas je absolutně umístěný vůči .sky-sticky, v bloku zůstává jen počítadlo.
+   */
+
+  .sky-hero__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+
+  .sky-sticky:has(.sky-hero[data-ready]) .sky-hero__canvas {
+    opacity: 1;
+  }
+
+  .sky-content > .sky-text,
+  .sky-hero__counter {
+    position: relative;
+    z-index: 3;
+  }
+
+  .sky-hero__counter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    margin-bottom: clamp(1rem, 3vh, 2rem);
+  }
+
+  .sky-hero__number {
+    font-size: clamp(3.75rem, 1rem + 15vw, 12rem);
+    color: #fff;
+    text-shadow: 0 0 60px rgb(3 5 11 / 0.9);
+  }
+
+  .sky-hero__unit {
+    font-size: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+    color: var(--color-ink);
+  }
+
+  .sky-hero__stage {
+    flex-basis: 100%;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    min-height: 1.3em;
+  }
+
+  .sky-hint {
+    opacity: calc(1 - var(--sky-progress, 0) * 14);
+  }
+
+  .sky-note {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0.9rem;
+    z-index: 3;
+    font-size: 0.6875rem;
+    color: var(--color-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky-track {
+      height: 100svh;
+    }
+    .sky-hint {
+      display: none;
+    }
+  }
+</style>

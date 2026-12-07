@@ -1,0 +1,62 @@
+---
+/**
+ * Všechny stránky kromě úvodní. Adresy jsou v jazyce stránky a určuje je
+ * mapa v src/i18n/routes.ts, proto je tu jedna společná cesta:
+ *   – stálé stránky z Markdownu      → views/PageView.astro
+ *   – výpis aktualit                 → views/NewsListView.astro
+ *   – detail aktuality               → views/NewsItemView.astro
+ */
+import PageView from '../../views/PageView.astro';
+import NewsListView from '../../views/NewsListView.astro';
+import NewsItemView from '../../views/NewsItemView.astro';
+import { locales, type Locale } from '../../config/site';
+import { pathFor, routes } from '../../i18n/routes';
+import { getNews, getPages, newsAlternates, type NewsEntry, type PageEntry } from '../../lib/content';
+
+type Props =
+  | { kind: 'page'; page: PageEntry; alternates: Partial<Record<Locale, string>> }
+  | { kind: 'news-list'; lang: Locale; items: NewsEntry[] }
+  | { kind: 'news-item'; item: NewsEntry; alternates: Partial<Record<Locale, string>> };
+
+export async function getStaticPaths() {
+  const pages = await getPages();
+  const news = await getNews();
+  const paths: { params: { lang: Locale; slug: string }; props: Props }[] = [];
+
+  for (const page of pages) {
+    paths.push({
+      params: { lang: page.lang, slug: routes[page.key][page.lang] },
+      props: {
+        kind: 'page',
+        page,
+        // Jen jazyky, ve kterých stránka opravdu existuje.
+        alternates: Object.fromEntries(
+          pages.filter((p) => p.key === page.key).map((p) => [p.lang, pathFor(p.key, p.lang)]),
+        ),
+      },
+    });
+  }
+
+  for (const lang of locales) {
+    paths.push({
+      params: { lang, slug: routes.news[lang] },
+      props: { kind: 'news-list', lang, items: news.filter((n) => n.lang === lang) },
+    });
+  }
+
+  for (const item of news) {
+    paths.push({
+      params: { lang: item.lang, slug: `${routes.news[item.lang]}/${item.slug}` },
+      props: { kind: 'news-item', item, alternates: newsAlternates(item, news) },
+    });
+  }
+
+  return paths;
+}
+
+const props = Astro.props as Props;
+---
+
+{props.kind === 'page' && <PageView page={props.page} alternates={props.alternates} />}
+{props.kind === 'news-list' && <NewsListView lang={props.lang} items={props.items} />}
+{props.kind === 'news-item' && <NewsItemView item={props.item} alternates={props.alternates} />}

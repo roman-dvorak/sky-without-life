@@ -1,0 +1,88 @@
+# Home page copy (English).
+# The counter figures (17,300 → 1,000,000) come from src/data/facts.ts.
+# Rules: a heading is a statement, one number per statement, always with a source and a date.
+
+seo:
+  title: A million satellites overhead? We want clear rules
+  description: The US FCC has authorised up to a million SpaceX Starmind satellites. We are not against satellites – we want the night sky to stay dark. See what you can do.
+
+hero:
+  title: A million new satellites would change the night sky above every one of us.
+  lead: We are not against space or satellite internet. We want clear rules before it is too late.
+  cta: What we can do about it
+  scrollHint: Scroll to watch the satellites add up
+  unit: satellites
+  modelNote: Illustrative model, not a simulation of real orbits.
+  stages:
+    today: In orbit today
+    growing: Planned megaconstellations
+    cap: The cap recommended by ESO astronomers
+    beyond: Beyond what the sky can take
+    starmind: The authorised size of Starmind
+
+messages:
+  title: Four numbers worth knowing
+  items:
+    - number: 70×
+      claim: A single constellation would have seventy times as many satellites as were flying at the start of 2026.
+      detail: SpaceX applied for permission to launch up to 1,000,000 Starmind satellites, orbiting data centres for artificial intelligence. The US Federal Communications Commission granted it on 25 November 2026. At the start of 2026 there were 14,047 working satellites in orbit; by the end of November there were more than 17,000.
+      sourceTitle: DarkSky International, open letter to SpaceX
+      sourceUrl: https://darksky.org/news/open-letter-to-spacex/
+      sourceDate: 25 Nov 2026
+    - number: 100,000
+      claim: That is how many faint satellites astronomers say the sky can take. 1.7 million have been proposed.
+      detail: A European Southern Observatory study recommends a cap of 100,000 satellites, and only if they are fainter than magnitude 7, invisible to the naked eye even from a dark site. Brighter satellites would mean a much lower cap.
+      sourceTitle: ESO press release eso2607
+      sourceUrl: https://www.eso.org/public/news/eso2607/
+      sourceDate: 1 Jul 2026
+    - number: 30 kg
+      claim: That is how much aluminium oxide one burnt-up satellite leaves in the atmosphere.
+      detail: A 250 kg satellite releases roughly 30 kg of aluminium oxide nanoparticles as it burns up on re-entry, and these particles can contribute to ozone loss. Megaconstellations rely on replacing satellites continuously, which means a steady stream of re-entries. The study calculated the amount of particles, not the ozone loss itself.
+      sourceTitle: Ferreira et al., Geophysical Research Letters
+      sourceUrl: https://doi.org/10.1029/2024GL109280
+      sourceDate: June 2024
+    - number: '2040'
+      claim: By then, the licence expects the whole constellation to be in orbit.
+      detail: The FCC authorisation sets milestones. The first satellite by November 2033, a tenth of the constellation by 2035, half by 2038 and all of it by 2040. Rules that are not written now will be far harder to enforce on a finished constellation.
+      sourceTitle: Via Satellite
+      sourceUrl: https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/
+      sourceDate: 25 Nov 2026
+
+demands:
+  title: What we are asking for
+  lead: Five rules that do not ban satellites. They only set boundaries.
+  items:
+    - title: A brightness limit
+      icon: brightness
+      text: Satellites should be invisible to the naked eye, fainter than magnitude 7, throughout their operation.
+    - title: A cap on the total number
+      icon: cap
+      text: The impacts of constellations should be assessed together, and the total number of satellites should have an upper limit.
+    - title: An assessment of atmospheric impacts
+      icon: atmosphere
+      text: Before launch, it should be clear what launches and re-entries at this scale will do to the atmosphere.
+    - title: Public position data
+      icon: data
+      text: Operators should publish precise orbits so that observers can plan around them.
+    - title: End-of-life rules
+      icon: deorbit
+      text: Every satellite should have an enforceable plan, set in advance, for how and when it leaves orbit.
+
+involve:
+  title: Get involved
+  lead: Three ways to help. The first one takes a minute.
+  sign:
+    title: Sign
+    text: Add your name to DarkSky International’s open letter to SpaceX.
+    action: How to sign
+  count:
+    title: Count satellites
+    text: We are preparing a citizen science event. All you need is your eyes, a dark place and fifteen minutes.
+    badge: Coming in summer 2027
+  help:
+    title: Help out
+    text: We are looking for volunteers, observatories, schools and night-sky photographers.
+    action: How you can help
+
+news:
+  title: News

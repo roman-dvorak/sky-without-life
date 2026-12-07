@@ -1,0 +1,9 @@
+---
+/**
+ * Kořen webu přesměruje na výchozí jazyk. Na statickém hostingu z toho
+ * vznikne stránka s <meta http-equiv="refresh"> a odkazem.
+ */
+import { defaultLocale } from '../config/site';
+
+return Astro.redirect(`/${defaultLocale}/`);
+---

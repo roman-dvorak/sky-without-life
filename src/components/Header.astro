@@ -1,0 +1,139 @@
+---
+import Logo from './Logo.astro';
+import { locales, localeNames, localeTags, site, type Locale } from '../config/site';
+import { mainNav, pathFor } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  alternates: Partial<Record<Locale, string>>;
+  /** Průhledná hlavička položená přes hero sekci. */
+  overlay?: boolean;
+}
+
+const { lang, alternates, overlay = false } = Astro.props;
+const ui = t(lang);
+const current = Astro.url.pathname;
+const isCurrent = (path: string) => current === path || (path !== `/${lang}/` && current.startsWith(path));
+---
+
+<header
+  class:list={[
+    'z-40 w-full',
+    overlay
+      ? 'absolute inset-x-0 top-0'
+      : 'sticky top-0 border-b border-night-700/70 bg-night-950/85 backdrop-blur-md',
+  ]}
+>
+  <div class="container-page flex h-16 items-center justify-between gap-4 md:h-20">
+    <a href={pathFor('home', lang)} class="flex items-center gap-2.5 text-ink no-underline">
+      <Logo />
+      <span class="font-display text-xl font-medium tracking-tight">{site.name[lang]}</span>
+    </a>
+
+    <nav aria-label={ui.mainNavLabel} class="hidden items-center gap-7 lg:flex">
+      {
+        mainNav.map((key) => {
+          const href = pathFor(key, lang);
+          return (
+            <a
+              href={href}
+              aria-current={isCurrent(href) ? 'page' : undefined}
+              class="text-[0.95rem] font-medium text-ink/85 no-underline transition-colors hover:text-white aria-[current=page]:text-accent"
+            >
+              {ui.nav[key]}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <ul class="hidden items-center gap-1 text-sm sm:flex" aria-label={ui.languageLabel}>
+        {
+          locales.map((l) =>
+            l === lang ? (
+              <li>
+                <span aria-current="true" class="px-1.5 py-1 font-semibold uppercase text-ink">
+                  {l}
+                </span>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={alternates[l] ?? pathFor('home', l)}
+                  hreflang={localeTags[l].html}
+                  lang={localeTags[l].html}
+                  title={localeNames[l]}
+                  class="px-1.5 py-1 uppercase text-muted no-underline hover:text-white"
+                >
+                  {l}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+
+      <a href={pathFor('sign', lang)} class="btn btn-primary hidden !min-h-10 !px-4 !py-2 text-sm sm:inline-flex">
+        {ui.nav.sign}
+      </a>
+
+      <!-- Mobilní menu bez JavaScriptu -->
+      <details class="group relative lg:hidden">
+        <summary
+          class="flex h-10 items-center gap-2 rounded-full border border-night-600 px-4 text-sm font-semibold text-ink"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          {ui.menu}
+        </summary>
+        <nav
+          aria-label={ui.mainNavLabel}
+          class="absolute right-0 top-12 w-64 rounded-2xl border border-night-700 bg-night-900 p-3 shadow-2xl shadow-black/60"
+        >
+          <ul class="flex flex-col">
+            {
+              mainNav.map((key) => {
+                const href = pathFor(key, lang);
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      aria-current={isCurrent(href) ? 'page' : undefined}
+                      class="block rounded-lg px-3 py-3 text-base font-medium text-ink no-underline hover:bg-night-800 aria-[current=page]:text-accent"
+                    >
+                      {ui.nav[key]}
+                    </a>
+                  </li>
+                );
+              })
+            }
+            <li class="mt-2 border-t border-night-700 pt-3">
+              <a href={pathFor('sign', lang)} class="btn btn-primary w-full text-sm">{ui.nav.sign}</a>
+            </li>
+            <li class="mt-3 flex gap-1 px-1 text-sm sm:hidden">
+              {
+                locales.map((l) =>
+                  l === lang ? (
+                    <span class="px-2 py-1 font-semibold text-ink">{localeNames[l]}</span>
+                  ) : (
+                    <a
+                      href={alternates[l] ?? pathFor('home', l)}
+                      hreflang={localeTags[l].html}
+                      lang={localeTags[l].html}
+                      class="px-2 py-1 text-muted no-underline hover:text-white"
+                    >
+                      {localeNames[l]}
+                    </a>
+                  ),
+                )
+              }
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,35 @@
+---
+/** Seznam zdrojů pod stránkou – každé tvrzení má být dohledatelné. */
+import type { Locale } from '../config/site';
+import { formatDate } from '../i18n/format';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  sources: { title: string; publisher?: string; url: string; date?: string }[];
+}
+
+const { lang, sources } = Astro.props;
+const ui = t(lang);
+---
+
+{
+  sources.length > 0 && (
+    <section class="mt-16 max-w-[62rem] border-t border-night-700 pt-8" aria-labelledby="zdroje">
+      <h2 id="zdroje" class="text-2xl">
+        {ui.sources}
+      </h2>
+      <ol class="mt-5 flex list-decimal flex-col gap-3 pl-5 text-sm text-muted marker:text-faint">
+        {sources.map((s) => (
+          <li>
+            <a href={s.url} rel="noopener" class="text-ink/90 underline underline-offset-4 hover:text-accent">
+              {s.title}
+            </a>
+            {s.publisher && <span>. {s.publisher}</span>}
+            {s.date && <span>, {formatDate(s.date, lang)}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
