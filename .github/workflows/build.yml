@@ -1,6 +1,6 @@
-# Při každém pushi a pull requestu ověří, že se web zkontroluje a sestaví.
-# Hotový web (složka dist/) je ke stažení jako artefakt běhu.
-name: Build
+# Při každém pushi a pull requestu web zkontroluje a sestaví.
+# Push do větve master ho navíc nasadí na GitHub Pages.
+name: Build a nasazení
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -31,15 +31,36 @@ jobs:
       - name: Typová kontrola
         run: npm run check
 
+      # Zjistí adresu webu na Pages (doménu a podsložku), aby seděly odkazy,
+      # canonical i sitemapa. Při vlastní doméně se přizpůsobí samo.
+      - name: Nastavení GitHub Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
       - name: Build
         run: npm run build
         env:
-          # Adresa webu pro canonical, sitemapu a robots.txt.
-          # Nastavte ji v Settings → Secrets and variables → Actions → Variables.
-          SITE_URL: ${{ vars.SITE_URL || 'https://example.org' }}
+          SITE_URL: ${{ steps.pages.outputs.origin || 'https://example.org' }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
 
-      - uses: actions/upload-artifact@v7
+      - name: Uložení webu pro Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
-          name: web
           path: dist/
-          retention-days: 14
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Nasazení na GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

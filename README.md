@@ -95,7 +95,9 @@ SITE_URL=https://vase-domena.cz npm run build
 
 Obsah složky `dist/` pak nahrajte na hosting (FTP nebo rsync).
 
-Na GitHubu se web při každém pushi do větve `master` a u každého pull requestu sám zkontroluje a sestaví (`.github/workflows/build.yml`). Hotová složka `dist/` je ke stažení jako artefakt běhu. Adresu webu pro tento build nastavte jako proměnnou repozitáře `SITE_URL`. Nasazení na hosting v něm zatím není.
+Na GitHubu se web při každém pushi do větve `master` sám zkontroluje, sestaví a nasadí na GitHub Pages (`.github/workflows/build.yml`), adresa je https://roman-dvorak.github.io/sky-without-life/. U pull requestů se jen kontroluje a sestavuje. Doménu a podsložku si build zjistí z nastavení Pages, takže po přidání vlastní domény v Settings → Pages není potřeba nic měnit.
+
+Interní odkazy v Markdownu pište od kořene webu (`/cs/co-se-deje/`). Podsložku `/sky-without-life` k nim při buildu přidá plugin `src/lib/markdown-base-links.mjs`, v šablonách to dělají funkce `pathFor()` a `withBase()`.
 
 ## Co web generuje sám
 

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/url';
 import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/home/Hero.astro';
@@ -29,7 +30,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': abs('/#organization'),
+    '@id': abs(withBase('/#organization')),
     name: site.name[lang],
     alternateName: Object.values(site.name).filter((n) => n !== site.name[lang]),
     description: site.description[lang],
@@ -40,11 +41,11 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': abs('/#website'),
+    '@id': abs(withBase('/#website')),
     name: site.name[lang],
     url: abs(pathFor('home', lang)),
     inLanguage: lang,
-    publisher: { '@id': abs('/#organization') },
+    publisher: { '@id': abs(withBase('/#organization')) },
   },
 ];
 ---
@@ -54,7 +55,7 @@ const jsonLd = [
   title={seo.title}
   description={seo.description}
   alternates={alternatesFor('home')}
-  ogImage={`/og/${lang}/home.png`}
+  ogImage={withBase(`/og/${lang}/home.png`)}
   jsonLd={jsonLd}
   overlayHeader
 >

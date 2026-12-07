@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 /** Detail aktuality (src/content/news/<jazyk>/<datum>-<slug>.md). */
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -22,7 +23,7 @@ const { Content } = await render(entry);
 const { title, description, date, sources } = entry.data;
 
 const abs = (p: string) => new URL(p, Astro.site).href;
-const ogImage = `/og/${lang}/news.png`;
+const ogImage = withBase(`/og/${lang}/news.png`);
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -34,8 +35,8 @@ const jsonLd = [
     inLanguage: lang,
     mainEntityOfPage: abs(path),
     image: [abs(ogImage)],
-    author: { '@type': 'Organization', '@id': abs('/#organization'), name: site.name[lang] },
-    publisher: { '@type': 'Organization', '@id': abs('/#organization'), name: site.name[lang] },
+    author: { '@type': 'Organization', '@id': abs(withBase('/#organization')), name: site.name[lang] },
+    publisher: { '@type': 'Organization', '@id': abs(withBase('/#organization')), name: site.name[lang] },
   },
 ];
 ---

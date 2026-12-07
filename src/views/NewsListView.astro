@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 /** Výpis aktualit v jednom jazyce. */
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -22,7 +23,7 @@ const ui = t(lang);
   title={ui.newsTitle}
   description={ui.newsDescription}
   alternates={alternatesFor('news')}
-  ogImage={`/og/${lang}/news.png`}
+  ogImage={withBase(`/og/${lang}/news.png`)}
 >
   <div class="container-page py-14 md:py-20">
     <header class="max-w-6xl">

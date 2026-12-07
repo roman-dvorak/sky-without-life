@@ -1,4 +1,5 @@
 import { locales, type Locale } from '../config/site';
+import { withBase } from '../lib/url';
 
 /**
  * Mapa stránek: klíč stránky → adresa v každém jazyce (bez jazykového prefixu).
@@ -20,10 +21,10 @@ export function isRouteKey(key: string): key is RouteKey {
   return key in routes;
 }
 
-/** Absolutní cesta ke stránce v daném jazyce, vždy s lomítkem na konci. */
+/** Absolutní cesta ke stránce v daném jazyce (včetně základu webu), vždy s lomítkem na konci. */
 export function pathFor(key: RouteKey, lang: Locale): string {
   const slug = routes[key][lang];
-  return slug ? `/${lang}/${slug}/` : `/${lang}/`;
+  return withBase(slug ? `/${lang}/${slug}/` : `/${lang}/`);
 }
 
 /** Cesta k detailu aktuality. */
