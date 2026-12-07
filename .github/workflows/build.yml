@@ -1,0 +1,45 @@
+# Při každém pushi a pull requestu ověří, že se web zkontroluje a sestaví.
+# Hotový web (složka dist/) je ke stažení jako artefakt běhu.
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typová kontrola
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+        env:
+          # Adresa webu pro canonical, sitemapu a robots.txt.
+          # Nastavte ji v Settings → Secrets and variables → Actions → Variables.
+          SITE_URL: ${{ vars.SITE_URL || 'https://example.org' }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: dist/
+          retention-days: 14

@@ -93,7 +93,9 @@ Adresa webu se předává při buildu. Používá se pro canonical, hreflang, si
 SITE_URL=https://vase-domena.cz npm run build
 ```
 
-Obsah složky `dist/` pak nahrajte na hosting (FTP, rsync nebo GitHub Actions).
+Obsah složky `dist/` pak nahrajte na hosting (FTP nebo rsync).
+
+Na GitHubu se web při každém pushi do větve `master` a u každého pull requestu sám zkontroluje a sestaví (`.github/workflows/build.yml`). Hotová složka `dist/` je ke stažení jako artefakt běhu. Adresu webu pro tento build nastavte jako proměnnou repozitáře `SITE_URL`. Nasazení na hosting v něm zatím není.
 
 ## Co web generuje sám
 
