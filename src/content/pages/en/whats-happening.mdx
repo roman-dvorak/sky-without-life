@@ -40,6 +40,7 @@ sources:
     url: https://planet4589.org/space/gcat/
 ---
 
+import BeforeAfter from '../../../components/BeforeAfter.astro';
 import SatelliteGrowthChart from '../../../components/SatelliteGrowthChart.astro';
 import SatelliteOutlookChart from '../../../components/SatelliteOutlookChart.astro';
 import SatellitePurposeDonuts from '../../../components/SatellitePurposeDonuts.astro';
@@ -51,6 +52,16 @@ import SatellitePurposeDonuts from '../../../components/SatellitePurposeDonuts.a
 Starmind is a constellation planned by SpaceX. Up to a million satellites are meant to work in orbit as data centres for artificial intelligence. They would fly at altitudes between 500 and 2,000 km.
 
 SpaceX applied for permission on 30 January 2026. The US Federal Communications Commission (FCC) granted it on 25 November 2026 and issued a 15-year licence.
+
+<BeforeAfter
+  before="/images/ilustrace-obloha-dnes.webp"
+  after="/images/ilustrace-obloha-milion.webp"
+  beforeLabel="Today"
+  afterLabel="With a million satellites"
+  alt="Illustration of the night sky over a landscape with an observatory, as a long-exposure image"
+  caption="An illustration, not a photograph: the same long-exposure image of the sky today and with a million satellites. Drag the slider. The number and brightness of the tracks are indicative."
+  start={35}
+/>
 
 ## More than 17,000 satellites orbit Earth today
 

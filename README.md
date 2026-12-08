@@ -60,7 +60,18 @@ Užitečné prvky, které jdou vložit přímo do Markdownu:
 - Rozbalovací detail: `<details><summary>Krátká věta</summary><p>Detail.</p></details>`
 - Velké číslo: `<span class="stat">1 000 000</span>`
 - Časová osa: `<ul class="timeline"><li><span class="when">Datum</span> Co se stalo.</li></ul>`
-- Tlačítko: `<a class="btn btn-primary" href="…">Text</a>`
+- Tlačítko: `<a class="btn btn-primary" href="…">Text</a>` (v souboru `.mdx` použijte `<Button href="/cs/…">Text</Button>`, interní odkazy pak fungují i v podsložce na GitHub Pages)
+
+Grafické bloky pro soubory `.mdx`. Komponentu nahoře v souboru importujte (`import BeforeAfter from '../../../components/BeforeAfter.astro';`). Kolem Markdownu uvnitř komponenty nechte prázdné řádky.
+
+- **Před/po s posuvníkem:** `<BeforeAfter before="/images/a.webp" after="/images/b.webp" beforeLabel="Dnes" afterLabel="Potom" alt="Co je na obrázku" caption="Popisek" credit="Autor, licence" />`. Obrázky dejte do `public/images/`, oba se stejným záběrem a rozměry. U fotografií vždy uveďte autora a licenci.
+- **Karty s ilustrací:** `<CardGrid>` obsahující několik `<IconCard icon="sign">…Markdown…</IconCard>`. Ilustrace jsou v `src/components/Illustration.astro`. Atribut `highlight` kartu zvýrazní přes celou šířku.
+- **Číslované karty:** `<Cards>` kolem číslovaného seznamu (tučný začátek položky je nadpis karty).
+- **Výzva k podpisu:** `<SignNow lang="cs" />` nahoře a `<SignBox>…Markdown…</SignBox>` jako závěrečný rámeček.
+- **Interaktivní obloha:** `<SkyCompare lang="cs" />`. Čísla bere z `src/data/`, texty ze `src/i18n/ui.ts`.
+- **Grafy:** `<SatelliteGrowthChart lang="cs" />`, `<SatelliteOutlookChart lang="cs" />`, `<SatellitePurposeDonuts lang="cs" />`.
+
+Ilustrační obrázky oblohy „před/po“ generuje `node scripts/make-sky-illustrations.mjs`.
 
 ### Nová aktualita
 

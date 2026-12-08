@@ -1,0 +1,26 @@
+---
+/** Mřížka karet (IconCard) – na mobilu pod sebou, na širší obrazovce vedle sebe. */
+---
+
+<div class="card-grid"><slot /></div>
+
+<style>
+  .card-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .card-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -4,11 +4,23 @@ description: Sign the open letter, volunteer, or bring in your observatory or sc
 updated: 2026-12-07
 ---
 
+import Button from '../../../components/Button.astro';
+import CardGrid from '../../../components/CardGrid.astro';
+import IconCard from '../../../components/IconCard.astro';
+
+<CardGrid>
+
+<IconCard icon="sign" highlight>
+
 ## Sign the open letter
 
 The quickest way to help takes about a minute. Add your name to DarkSky International’s open letter, which asks SpaceX for an environmental review, invisible satellites and a dialogue with scientists.
 
-<p><a class="btn btn-primary" href="/en/get-involved/sign/">How to sign</a></p>
+<Button href="/en/get-involved/sign/">How to sign</Button>
+
+</IconCard>
+
+<IconCard icon="volunteer">
 
 ## Volunteer
 
@@ -16,18 +28,38 @@ We are looking for people who can translate, photograph the night sky, write, co
 
 The “How you can help” sign-up form is on its way.
 
+</IconCard>
+
+<IconCard icon="help">
+
 ## For observatories and schools
 
 We are preparing ready-to-use materials: a presentation, a quiz for stands and a worksheet for observing. If you run an observatory or an astronomy club, or you teach, we are counting on you for the Count the Satellites event too.
+
+</IconCard>
+
+<IconCard icon="count">
 
 ## Count the Satellites
 
 We are preparing a citizen science event for summer 2027. Anyone will be able to count the satellites visible to the naked eye from where they are and add them to a shared map. The method and the data will be published openly.
 
+</IconCard>
+
+<IconCard icon="media">
+
 ## For the media
 
 A page with the facts in one place, downloadable photographs and a press contact is in preparation. Until then, sourced figures are on the [What’s happening](/en/whats-happening/) page.
 
+</IconCard>
+
+<IconCard icon="share">
+
 ## Spread the word
 
 Tell others. Most people have no idea that a million satellites have already been authorised.
+
+</IconCard>
+
+</CardGrid>

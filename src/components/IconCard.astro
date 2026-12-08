@@ -1,0 +1,79 @@
+---
+/**
+ * Karta s ilustrací a textem v Markdownu. Několik karet za sebou obalte
+ * do <CardGrid>, zobrazí se vedle sebe (prázdné řádky jsou nutné):
+ *
+ *   <CardGrid>
+ *   <IconCard icon="sign">
+ *
+ *   ## Nadpis
+ *
+ *   Text karty, odkazy, tlačítka…
+ *
+ *   </IconCard>
+ *   </CardGrid>
+ *
+ * Názvy ilustrací jsou v src/components/Illustration.astro.
+ */
+import Illustration, { type IllustrationName } from './Illustration.astro';
+
+interface Props {
+  icon: IllustrationName;
+  /** Zvýrazněná karta (například hlavní výzva). */
+  highlight?: boolean;
+}
+
+const { icon, highlight = false } = Astro.props;
+---
+
+<section class:list={['icon-card', { 'icon-card--highlight': highlight }]}>
+  <Illustration name={icon} size={64} class="icon-card__icon" />
+  <div class="icon-card__body"><slot /></div>
+</section>
+
+<style>
+  .icon-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid var(--color-night-700);
+    border-radius: 1rem;
+    background: var(--color-night-900);
+  }
+
+  .icon-card--highlight {
+    border-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 60%),
+      var(--color-night-900);
+  }
+
+  @media (min-width: 900px) {
+    .icon-card--highlight {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 2rem;
+    }
+  }
+
+  .icon-card :global(.icon-card__icon) {
+    color: var(--color-ink);
+  }
+
+  .icon-card__body > :global(* + *) {
+    margin-top: 0.9em;
+  }
+
+  .icon-card__body > :global(h2),
+  .icon-card__body > :global(h3) {
+    margin-top: 0;
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+  }
+
+  .icon-card__body > :global(p) {
+    color: var(--color-muted);
+  }
+</style>

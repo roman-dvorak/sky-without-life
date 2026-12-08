@@ -1,0 +1,29 @@
+---
+/**
+ * Tlačítko-odkaz pro MDX stránky. Interní adresy (začínající /) doplní
+ * o podsložku webu, takže fungují i na GitHub Pages:
+ *
+ *   <Button href="/cs/zapojte-se/podepiste/">Jak podepsat</Button>
+ *   <Button href="https://…" variant="ghost">Externí odkaz</Button>
+ */
+import { withBase } from '../lib/url';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost';
+}
+
+const { href, variant = 'primary' } = Astro.props;
+const external = /^https?:\/\//.test(href);
+const url = href.startsWith('/') && !href.startsWith('//') ? withBase(href) : href;
+---
+
+<p>
+  <a
+    class:list={['btn', variant === 'primary' ? 'btn-primary' : 'btn-ghost']}
+    href={url}
+    {...external ? { target: '_blank', rel: 'noopener' } : {}}
+  >
+    <slot />
+  </a>
+</p>

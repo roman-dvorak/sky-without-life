@@ -1,0 +1,93 @@
+---
+/**
+ * Výrazná výzva k podpisu hned pod úvodem stránky. Vkládá se do MDX:
+ *
+ *   <SignNow lang="cs" />
+ */
+import { site, type Locale } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  /** Kotva na návod k vyplnění formuláře níž na stránce. */
+  howToId?: string;
+}
+
+const { lang, howToId = 'jak-na-to' } = Astro.props;
+const ui = t(lang);
+---
+
+<div class="sign-now">
+  <a class="btn btn-primary sign-now__button" href={site.darkSkyLetter.signUrl} target="_blank" rel="noopener">
+    {ui.signCta} <span aria-hidden="true">↗</span><span class="sr-only"> ({ui.opensInNewWindow})</span>
+  </a>
+  <ul class="sign-now__facts">
+    {ui.signNow.facts.map((fact) => <li>{fact}</li>)}
+  </ul>
+  <p class="sign-now__note">
+    {ui.signNow.note} <a href={`#${howToId}`}>{ui.signNow.howTo}</a>
+  </p>
+</div>
+
+<style>
+  .sign-now {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+    border-radius: 1rem;
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 60%),
+      var(--color-night-900);
+  }
+
+  @media (min-width: 1024px) {
+    .sign-now {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 2rem;
+      padding: 1.75rem 2rem;
+    }
+
+    .sign-now__note {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .sign-now__button {
+    justify-self: start;
+    white-space: normal;
+  }
+
+  .sign-now__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 650;
+    color: var(--color-ink);
+  }
+
+  .sign-now__facts li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sign-now__facts li::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .sign-now__note {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--color-muted);
+  }
+</style>
