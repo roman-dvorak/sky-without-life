@@ -29,24 +29,29 @@ messages:
       sourceTitle: DarkSky International, otevřený dopis SpaceX
       sourceUrl: https://darksky.org/news/open-letter-to-spacex/
       sourceDate: 25. 11. 2026
+      visual: multiplier
     - number: 100 000
       claim: Tolik slabých satelitů podle astronomů obloha ještě unese. Navrženo je jich 1,7 milionu.
       detail: Studie Evropské jižní observatoře doporučuje strop 100 000 satelitů, a to jen takových, které jsou slabší než 7 mag, tedy pouhým okem neviditelné ani z tmavého místa. Jasnější satelity by znamenaly strop mnohem nižší.
       sourceTitle: ESO, tisková zpráva eso2607
       sourceUrl: https://www.eso.org/public/news/eso2607/
       sourceDate: 1. 7. 2026
+      visual: cap
     - number: 30 kg
       claim: Tolik oxidu hlinitého zanechá v atmosféře jeden zaniklý satelit.
       detail: Satelit o hmotnosti 250 kg při zániku v atmosféře uvolní zhruba 30 kg nanočástic oxidu hlinitého, které mohou přispívat k úbytku ozonu. Megakonstelace přitom počítají s průběžnou výměnou satelitů, tedy se stálým proudem zániků. Studie počítala množství částic, ne samotný úbytek ozonu.
       sourceTitle: Ferreira et al., Geophysical Research Letters
       sourceUrl: https://doi.org/10.1029/2024GL109280
       sourceDate: červen 2024
+      visual: reentry
     - number: '2040'
       claim: Do té doby má být podle licence na oběžné dráze celá konstelace.
       detail: Povolení FCC stanoví milníky. První satelit do listopadu 2033, desetina konstelace do roku 2035, polovina do roku 2038 a celá do roku 2040. Pravidla, která nevzniknou teď, se budou na hotovou konstelaci prosazovat mnohem hůř.
       sourceTitle: Via Satellite
       sourceUrl: https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/
       sourceDate: 25. 11. 2026
+      visual: timeline
+      countFrom: 2026
 
 demands:
   title: Co chceme

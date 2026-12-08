@@ -10,20 +10,9 @@
  *
  * Barva zvýraznění jde změnit proměnnou --ill-accent (např. na světlém podkladu).
  */
-export const illustrationNames = [
-  'brightness',
-  'cap',
-  'atmosphere',
-  'data',
-  'deorbit',
-  'sign',
-  'count',
-  'help',
-  'volunteer',
-  'media',
-  'share',
-] as const;
-export type IllustrationName = (typeof illustrationNames)[number];
+import { illustrationNames, type IllustrationName } from './illustration-names';
+
+export { illustrationNames, type IllustrationName };
 
 interface Props {
   name: IllustrationName;

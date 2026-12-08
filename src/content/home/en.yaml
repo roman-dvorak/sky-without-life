@@ -29,24 +29,29 @@ messages:
       sourceTitle: DarkSky International, open letter to SpaceX
       sourceUrl: https://darksky.org/news/open-letter-to-spacex/
       sourceDate: 25 Nov 2026
+      visual: multiplier
     - number: 100,000
       claim: That is how many faint satellites astronomers say the sky can take. 1.7 million have been proposed.
       detail: A European Southern Observatory study recommends a cap of 100,000 satellites, and only if they are fainter than magnitude 7, invisible to the naked eye even from a dark site. Brighter satellites would mean a much lower cap.
       sourceTitle: ESO press release eso2607
       sourceUrl: https://www.eso.org/public/news/eso2607/
       sourceDate: 1 Jul 2026
+      visual: cap
     - number: 30 kg
       claim: That is how much aluminium oxide one burnt-up satellite leaves in the atmosphere.
       detail: A 250 kg satellite releases roughly 30 kg of aluminium oxide nanoparticles as it burns up on re-entry, and these particles can contribute to ozone loss. Megaconstellations rely on replacing satellites continuously, which means a steady stream of re-entries. The study calculated the amount of particles, not the ozone loss itself.
       sourceTitle: Ferreira et al., Geophysical Research Letters
       sourceUrl: https://doi.org/10.1029/2024GL109280
       sourceDate: June 2024
+      visual: reentry
     - number: '2040'
       claim: By then, the licence expects the whole constellation to be in orbit.
       detail: The FCC authorisation sets milestones. The first satellite by November 2033, a tenth of the constellation by 2035, half by 2038 and all of it by 2040. Rules that are not written now will be far harder to enforce on a finished constellation.
       sourceTitle: Via Satellite
       sourceUrl: https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/
       sourceDate: 25 Nov 2026
+      visual: timeline
+      countFrom: 2026
 
 demands:
   title: What we are asking for

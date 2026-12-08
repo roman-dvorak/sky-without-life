@@ -1,3 +1,4 @@
+import { illustrationNames } from './components/illustration-names';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -69,6 +70,10 @@ const home = defineCollection({
           sourceTitle: z.string(),
           sourceUrl: z.url(),
           sourceDate: z.string(),
+          /** Malá grafika na kartě (viz src/components/home/MessageVisual.astro). */
+          visual: z.enum(['multiplier', 'cap', 'reentry', 'timeline']).optional(),
+          /** Od jakého čísla se má číslo při zobrazení napočítat (výchozí 0). */
+          countFrom: z.number().optional(),
         }),
       ),
     }),
@@ -80,7 +85,7 @@ const home = defineCollection({
           title: z.string(),
           text: z.string(),
           /** Název ilustrace ze src/components/Illustration.astro. */
-          icon: z.enum(['brightness', 'cap', 'atmosphere', 'data', 'deorbit', 'sign', 'count', 'help']).optional(),
+          icon: z.enum(illustrationNames).optional(),
         }),
       ),
     }),

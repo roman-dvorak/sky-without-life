@@ -43,6 +43,19 @@ export const ui = {
     ctaBandText:
       'Otevřený dopis DarkSky International žádá SpaceX o posouzení dopadů, neviditelné satelity a dialog s vědci. Podpis zabere asi minutu.',
     ctaBandSecondary: 'Jak se zapojit jinak',
+    messageVisuals: {
+      multiplierToday: 'všechny satelity na začátku roku 2026',
+      multiplierStarmind: 'Starmind',
+      capLimit: 'strop doporučený ESO',
+      capProposed: 'všechny návrhy',
+      million: '{n} mil.',
+      reentry: 'při zániku jednoho satelitu o hmotnosti {kg} kg',
+      timelineToday: 'dnes',
+      timelineFirst: 'první',
+      timelineTen: '10 %',
+      timelineHalf: 'polovina',
+      timelineAll: 'celá',
+    },
     signNow: {
       facts: ['asi 1 minuta', '4 povinná pole', 'zdarma'],
       note: 'Formulář je na webu DarkSky International, v angličtině. Postup najdete dole na stránce.',
@@ -198,6 +211,19 @@ export const ui = {
     ctaBandText:
       'DarkSky International’s open letter asks SpaceX for an environmental review, invisible satellites and a dialogue with scientists. Signing takes about a minute.',
     ctaBandSecondary: 'Other ways to get involved',
+    messageVisuals: {
+      multiplierToday: 'every satellite at the start of 2026',
+      multiplierStarmind: 'Starmind',
+      capLimit: 'ESO recommended cap',
+      capProposed: 'all proposals',
+      million: '{n} million',
+      reentry: 'when a single {kg} kg satellite burns up',
+      timelineToday: 'today',
+      timelineFirst: 'first',
+      timelineTen: '10%',
+      timelineHalf: 'half',
+      timelineAll: 'all',
+    },
     signNow: {
       facts: ['about 1 minute', '4 required fields', 'free'],
       note: 'The form is on the DarkSky International website. Step-by-step help is at the bottom of this page.',
