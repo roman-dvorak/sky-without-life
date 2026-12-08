@@ -43,12 +43,6 @@ export const ui = {
     ctaBandText:
       'Otevřený dopis DarkSky International žádá SpaceX o posouzení dopadů, neviditelné satelity a dialog s vědci. Podpis zabere asi minutu.',
     ctaBandSecondary: 'Jak se zapojit jinak',
-    share: 'Sdílet',
-    shareTitle: 'Sdílejte',
-    shareText:
-      'Milion satelitů nad hlavou? Americký úřad je už povolil. Podepište otevřený dopis DarkSky International, zabere to minutu.',
-    copy: 'Zkopírovat text',
-    copied: 'Zkopírováno',
     chart: {
       title: 'Od začátku roku {year} se počet funkčních satelitů zvýšil {ratio}×',
       subtitle: 'Funkční satelity na oběžné dráze, stav k 1. lednu každého roku.',
@@ -177,12 +171,6 @@ export const ui = {
     ctaBandText:
       'DarkSky International’s open letter asks SpaceX for an environmental review, invisible satellites and a dialogue with scientists. Signing takes about a minute.',
     ctaBandSecondary: 'Other ways to get involved',
-    share: 'Share',
-    shareTitle: 'Share',
-    shareText:
-      'A million satellites overhead? The US regulator has already authorised them. Sign the DarkSky International open letter. It takes a minute.',
-    copy: 'Copy text',
-    copied: 'Copied',
     chart: {
       title: 'Since the start of {year}, the number of working satellites has grown {ratio}×',
       subtitle: 'Working satellites in orbit, as of 1 January each year.',
