@@ -65,13 +65,14 @@ Užitečné prvky, které jdou vložit přímo do Markdownu:
 Grafické bloky pro soubory `.mdx`. Komponentu nahoře v souboru importujte (`import BeforeAfter from '../../../components/BeforeAfter.astro';`). Kolem Markdownu uvnitř komponenty nechte prázdné řádky.
 
 - **Před/po s posuvníkem:** `<BeforeAfter before="/images/a.webp" after="/images/b.webp" beforeLabel="Dnes" afterLabel="Potom" alt="Co je na obrázku" caption="Popisek" credit="Autor, licence" />`. Obrázky dejte do `public/images/`, oba se stejným záběrem a rozměry. U fotografií vždy uveďte autora a licenci.
+- **Fotka s autorem:** `<Photo src="/images/foto.webp" alt="…" caption="…">Foto: [Autor](https://zdroj), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</Photo>`. Autor a licence se píšou mezi značky; stejně to jde i u `<BeforeAfter>`.
 - **Karty s ilustrací:** `<CardGrid>` obsahující několik `<IconCard icon="sign">…Markdown…</IconCard>`. Ilustrace jsou v `src/components/Illustration.astro`. Atribut `highlight` kartu zvýrazní přes celou šířku.
 - **Číslované karty:** `<Cards>` kolem číslovaného seznamu (tučný začátek položky je nadpis karty).
 - **Výzva k podpisu:** `<SignNow lang="cs" />` nahoře a `<SignBox>…Markdown…</SignBox>` jako závěrečný rámeček.
 - **Interaktivní obloha:** `<SkyCompare lang="cs" />`. Čísla bere z `src/data/`, texty ze `src/i18n/ui.ts`.
 - **Grafy:** `<SatelliteGrowthChart lang="cs" />`, `<SatelliteOutlookChart lang="cs" />`, `<SatellitePurposeDonuts lang="cs" />`.
 
-Ilustrační obrázky oblohy „před/po“ generuje `node scripts/make-sky-illustrations.mjs`.
+Fotky na webu jsou pod licencí CC BY 4.0 (ESO, NOIRLab, Nature Astronomy); autor a odkaz na zdroj musí zůstat viditelně u fotky. Ilustrační dvojici oblohy „před/po“ lze vygenerovat příkazem `node scripts/make-sky-illustrations.mjs`.
 
 ### Nová aktualita
 

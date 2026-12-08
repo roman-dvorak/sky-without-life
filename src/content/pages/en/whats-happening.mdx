@@ -40,6 +40,7 @@ sources:
     url: https://planet4589.org/space/gcat/
 ---
 
+import Photo from '../../../components/Photo.astro';
 import BeforeAfter from '../../../components/BeforeAfter.astro';
 import SatelliteGrowthChart from '../../../components/SatelliteGrowthChart.astro';
 import SatelliteOutlookChart from '../../../components/SatelliteOutlookChart.astro';
@@ -54,14 +55,17 @@ Starmind is a constellation planned by SpaceX. Up to a million satellites are me
 SpaceX applied for permission on 30 January 2026. The US Federal Communications Commission (FCC) granted it on 25 November 2026 and issued a 15-year licence.
 
 <BeforeAfter
-  before="/images/ilustrace-obloha-dnes.webp"
-  after="/images/ilustrace-obloha-milion.webp"
-  beforeLabel="Today"
-  afterLabel="With a million satellites"
-  alt="Illustration of the night sky over a landscape with an observatory, as a long-exposure image"
-  caption="An illustration, not a photograph: the same long-exposure image of the sky today and with a million satellites. Drag the slider. The number and brightness of the tracks are indicative."
-  start={35}
-/>
+  before="/images/foto-armazones-2011.webp"
+  after="/images/foto-armazones-satelity-2025.webp"
+  beforeLabel="2011"
+  afterLabel="2025"
+  alt="Night sky with the Milky Way over Cerro Armazones in Chile"
+  caption="Left: the Milky Way from the summit of Cerro Armazones in Chile in 2011, when the site’s sky quality was being measured. Right: the same mountain seen from afar in October 2025, one hour of satellites stacked into a single image above the dome of the ELT telescope under construction. A few of the trails are aircraft. Drag the slider."
+  ratio="2000 / 1331"
+  start={45}
+>
+Photos: [ESO/S. Brunier](https://www.eso.org/public/images/brunier-armazones2/) (2011), [F. Kamphues, ESO/M. Kornmesser](https://www.eso.org/public/images/eso2607a/) (2025), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+</BeforeAfter>
 
 ## More than 17,000 satellites orbit Earth today
 
@@ -94,6 +98,15 @@ That is how many new satellites all current proposals add up to, according to ES
 ## Astronomers propose a cap of 100,000 satellites
 
 An ESO study published in July 2026 concluded that the sky can take no more than 100,000 satellites. That holds only for satellites fainter than magnitude 7, invisible to the naked eye even from a dark site. Brighter satellites would mean a much lower cap.
+
+
+<Photo src="/images/foto-gemini-north-satelity-2025.webp" width={2000} height={1333} alt="Gemini North observatory in Hawaii with broken satellite trails across the night sky beside it" caption="A long exposure above the Gemini North observatory in Hawaii. The arcs are star trails; the broken straight lines to the left of the observatory are satellites. The sensitive cameras of large telescopes pick up even those you cannot see with the naked eye.">
+Photo: [International Gemini Observatory/NOIRLab/NSF/AURA/J. Warner](https://noirlab.edu/public/images/iotw2541a/), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+</Photo>
+
+<Photo src="/images/obrazek-hubble-stopy-kruk-2023.webp" width={1800} height={596} alt="Six cut-outs of Hubble Space Telescope images, each crossed by the bright line of a satellite" caption="Satellites even get into images from the Hubble Space Telescope, which orbits above the atmosphere at about 540 km. Satellites in higher orbits pass through its field of view.">
+Image: Kruk et al., [Nature Astronomy (2023)](https://www.nature.com/articles/s41550-023-01903-3), cut-out of Fig. 1, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+</Photo>
 
 ## The licence came without an impact assessment
 

@@ -1,0 +1,88 @@
+---
+/**
+ * Fotografie s popiskem a povinným uvedením autora a licence. Vkládá se do MDX,
+ * autor se píše mezi značky (odkazy v Markdownu fungují):
+ *
+ *   <Photo src="/images/foto.webp" alt="Co je na fotce" caption="Popisek.">
+ *   Foto: [Jméno autora](https://zdroj), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+ *   </Photo>
+ *
+ * Obrázky patří do public/images/. U cizích fotek vždy uveďte autora,
+ * odkaz na zdroj a licenci přesně podle stránky, odkud fotka pochází.
+ */
+import { withBase } from '../lib/url';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  /** Šířka a výška v pixelech – prohlížeč podle nich rezervuje místo. */
+  width?: number;
+  height?: number;
+  /** Užší obrázek (např. na výšku) se nevyroztahuje přes celou šířku. */
+  narrow?: boolean;
+}
+
+const { src, alt, caption, width, height, narrow = false } = Astro.props;
+const url = src.startsWith('/') ? withBase(src) : src;
+const hasCredit = Astro.slots.has('default');
+---
+
+<figure class:list={['photo', { 'photo--narrow': narrow }]}>
+  <img src={url} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  {
+    (caption || hasCredit) && (
+      <figcaption>
+        {caption}
+        {hasCredit && (
+          <span class="photo__credit">
+            <slot />
+          </span>
+        )}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .photo {
+    margin-top: 2rem;
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-night-700);
+    border-radius: 1rem;
+    background: var(--color-night-900);
+  }
+
+  .photo--narrow {
+    max-width: 52rem;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    max-width: 62rem;
+    font-size: 0.95rem;
+    color: var(--color-muted);
+  }
+
+  .photo__credit {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--color-faint);
+  }
+
+  .photo__credit :global(p) {
+    display: inline;
+  }
+
+  .photo__credit :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

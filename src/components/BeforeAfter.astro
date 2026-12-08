@@ -9,8 +9,11 @@
  *     afterLabel="S milionem satelitů"
  *     alt="Noční obloha nad krajinou"
  *     caption="Popisek pod obrázkem."
- *     credit="Autor fotografie, licence"
- *   />
+ *   >
+ *   Foto: [Autor](https://zdroj), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+ *   </BeforeAfter>
+ *
+ * Autora lze zapsat i atributem credit="…" (bez odkazů).
  *
  * Obrázky patří do public/images/ (cesta začíná /images/…). Oba by měly mít
  * stejné rozměry a stejný záběr. Funguje i bez JavaScriptu: posuvník je
@@ -34,6 +37,7 @@ interface Props {
 }
 
 const { before, after, beforeLabel, afterLabel, alt, caption, credit, ratio = '16 / 9', start = 50 } = Astro.props;
+const hasCredit = Astro.slots.has('default');
 const src = (path: string) => (path.startsWith('/') ? withBase(path) : path);
 ---
 
@@ -57,10 +61,15 @@ const src = (path: string) => (path.startsWith('/') ? withBase(path) : path);
     />
   </div>
   {
-    (caption || credit) && (
+    (caption || credit || hasCredit) && (
       <figcaption>
         {caption}
-        {credit && <span class="before-after__credit">{credit}</span>}
+        {(credit || hasCredit) && (
+          <span class="before-after__credit">
+            {credit}
+            <slot />
+          </span>
+        )}
       </figcaption>
     )
   }
@@ -182,5 +191,15 @@ const src = (path: string) => (path.startsWith('/') ? withBase(path) : path);
     margin-top: 0.25rem;
     font-size: 0.8rem;
     color: var(--color-faint);
+  }
+
+  .before-after__credit :global(p) {
+    display: inline;
+  }
+
+  .before-after__credit :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 </style>

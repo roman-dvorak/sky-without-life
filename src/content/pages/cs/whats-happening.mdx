@@ -40,6 +40,7 @@ sources:
     url: https://planet4589.org/space/gcat/
 ---
 
+import Photo from '../../../components/Photo.astro';
 import BeforeAfter from '../../../components/BeforeAfter.astro';
 import SatelliteGrowthChart from '../../../components/SatelliteGrowthChart.astro';
 import SatelliteOutlookChart from '../../../components/SatelliteOutlookChart.astro';
@@ -54,14 +55,17 @@ Starmind je plánovaná konstelace společnosti SpaceX. Až milion satelitů má
 SpaceX o povolení požádala 30. ledna 2026. Americký telekomunikační úřad FCC jí 25. listopadu 2026 vyhověl a vydal licenci na 15 let.
 
 <BeforeAfter
-  before="/images/ilustrace-obloha-dnes.webp"
-  after="/images/ilustrace-obloha-milion.webp"
-  beforeLabel="Dnes"
-  afterLabel="S milionem satelitů"
-  alt="Ilustrace noční oblohy nad krajinou s hvězdárnou na snímku s dlouhou expozicí"
-  caption="Ilustrace, ne fotografie: stejný snímek oblohy s dlouhou expozicí dnes a s milionem satelitů. Posuňte jezdec. Počet a jas stop jsou orientační."
-  start={35}
-/>
+  before="/images/foto-armazones-2011.webp"
+  after="/images/foto-armazones-satelity-2025.webp"
+  beforeLabel="2011"
+  afterLabel="2025"
+  alt="Noční obloha s Mléčnou dráhou nad horou Cerro Armazones v Chile"
+  caption="Vlevo Mléčná dráha z vrcholu hory Cerro Armazones v Chile v roce 2011, kdy se tu měřila kvalita oblohy. Vpravo tatáž hora z dálky v říjnu 2025: hodina satelitů složená do jednoho snímku nad kupolí budovaného dalekohledu ELT. Několik stop patří letadlům. Posuňte jezdec."
+  ratio="2000 / 1331"
+  start={45}
+>
+Foto: [ESO/S. Brunier](https://www.eso.org/public/images/brunier-armazones2/) (2011), [F. Kamphues, ESO/M. Kornmesser](https://www.eso.org/public/images/eso2607a/) (2025), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+</BeforeAfter>
 
 ## Dnes jich kolem Země obíhá přes 17 000
 
@@ -94,6 +98,15 @@ Tolik nových satelitů je podle ESO dohromady ve všech aktuálních návrzích
 ## Astronomové navrhují strop 100 000 satelitů
 
 Studie ESO z července 2026 došla k závěru, že obloha unese nejvýše 100 000 satelitů. Platí to jen pro satelity slabší než 7 mag, tedy pouhým okem neviditelné ani z tmavého místa. Jasnější satelity by znamenaly strop mnohem nižší.
+
+
+<Photo src="/images/foto-gemini-north-satelity-2025.webp" width={2000} height={1333} alt="Observatoř Gemini North na Havaji, vedle ní na noční obloze přerušované stopy satelitů" caption="Snímek s dlouhou expozicí nad observatoří Gemini North na Havaji. Oblouky jsou stopy hvězd, přerušované rovné čáry vlevo od observatoře jsou satelity. Citlivé kamery velkých dalekohledů zachytí i ty, které pouhým okem nevidíte.">
+Foto: [International Gemini Observatory/NOIRLab/NSF/AURA/J. Warner](https://noirlab.edu/public/images/iotw2541a/), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+</Photo>
+
+<Photo src="/images/obrazek-hubble-stopy-kruk-2023.webp" width={1800} height={596} alt="Šest výřezů ze snímků Hubbleova dalekohledu, každý přetíná světlá čára satelitu" caption="Satelity se dostanou i do snímků Hubbleova vesmírného dalekohledu, který obíhá nad atmosférou ve výšce kolem 540 km. Satelity na vyšších drahách mu přelétají přes zorné pole.">
+Obrázek: Kruk a kol., [Nature Astronomy (2023)](https://www.nature.com/articles/s41550-023-01903-3), výřez z obr. 1, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+</Photo>
 
 ## Povolení přišlo bez posouzení dopadů
 
